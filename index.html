@@ -1,94 +1,156 @@
 <!DOCTYPE html>
 <html lang="en">
-<style>
-body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  padding: 0;
-  background-color: #f0f8ff;
-  color: #333;
-}
-
-header {
-  background-color: #e0f7fa;
-  padding: 20px;
-  text-align: center;
-}
-
-.logo {
-  width: 100px;
-  height: auto;
-}
-
-main {
-  padding: 20px;
-}
-
-section {
-  margin-bottom: 40px;
-}
-
-h2 {
-  color: #00796b;
-}
-
-footer {
-  background-color: #e0f7fa;
-  text-align: center;
-  padding: 10px;
-}
-
-</style>
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ice Cube Labs - Networking Solutions</title>
-  <link rel="icon" href="cube.png">
+  <meta name="description" content="Ice Cube Labs sets up home and business networks in Mooresville, NC, and builds open-source software: CableBox, 1600 for All, and more.">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="icon" href="cube.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <img src="cube.png" alt="Ice Cube Labs Logo" class="logo">
-    <h1>Ice Cube Labs</h1>
-    <p>Reliable Networking Solutions for Mooresville Businesses and Residents</p>
+  <a class="skip" href="#projects">Skip to projects</a>
+
+  <header class="top">
+    <a class="brand" href="#">
+      <img src="logo.svg" alt="" width="40" height="40">
+      <span>Ice Cube Labs</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#networking">Networking</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
   <main>
-    <section id="services">
-      <h2>Our Services</h2>
-      <ul>
-        <li><strong>Business Networking:</strong> Customized network setups for businesses.</li>
-        <li><strong>Residential Networking:</strong> Home network installations and optimizations.</li>
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Small lab. Real&nbsp;things that run.</h1>
+        <p class="lede">We wire up homes and businesses around Mooresville, NC, and we build open-source software that runs on TVs, phones and single-board computers.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="#projects">See the projects</a>
+          <a class="btn btn-line" href="#contact">Get a network quote</a>
+        </div>
+      </div>
+      <img class="hero-cube" src="cube.png" alt="Hand-drawn stack of ice cubes, the Ice Cube Labs logo" width="480" height="460">
+    </section>
+
+    <section id="projects" class="guide-wrap" aria-labelledby="projects-title">
+      <div class="guide-head">
+        <h2 id="projects-title">What's on</h2>
+        <p>Everything here is open source on <a href="https://github.com/ice1man">GitHub</a>.</p>
+      </div>
+
+      <div class="guide">
+        <article class="feature">
+          <div class="feature-text">
+            <p class="ch">CH 2 <span class="live">On now</span></p>
+            <h3>CableBox</h3>
+            <p>A retro cable-box TV interface for Linux and Tvheadend. Boot a Raspberry Pi or PC straight into live TV, a grid channel guide, DVR recordings and favorites, all driven by your TV remote over HDMI-CEC. Wi-Fi, settings and system updates happen on screen.</p>
+            <ul class="tags" aria-label="Details">
+              <li>Rust</li><li>Slint + mpv</li><li>x86_64, arm64, riscv64</li>
+            </ul>
+            <div class="actions">
+              <a class="btn btn-solid" href="https://github.com/ice1man/cablebox">View on GitHub</a>
+              <a class="btn btn-line-light" href="https://apt.icecubelabs.xyz/">Install from apt</a>
+            </div>
+          </div>
+          <div class="screen" aria-hidden="true">
+            <div class="screen-bar"><span>Guide</span><span class="clock">8:30 PM</span></div>
+            <div class="screen-grid">
+              <span class="c">2.1</span><span class="p now">Evening News</span><span class="p">Weather Tonight</span>
+              <span class="c">4.1</span><span class="p wide">Movie: The Long Winter</span>
+              <span class="c">5.1</span><span class="p">Game Show</span><span class="p rec">Late Night ●</span>
+              <span class="c">9.1</span><span class="p">Documentary</span><span class="p">Local Sports</span>
+            </div>
+          </div>
+        </article>
+
+        <ol class="listings">
+          <li>
+            <span class="ch">CH 3</span>
+            <div>
+              <h3><a href="https://ice1man.github.io/1600forall/">1600 for All</a></h3>
+              <p>Free SAT practice with more than 1,000 original questions, every one explained. Timed modules, a custom set builder and mistake review. Installs to a phone and works offline.</p>
+            </div>
+            <span class="meta">Web app · <a href="https://github.com/ice1man/1600forall">source</a></span>
+          </li>
+          <li>
+            <span class="ch">CH 4</span>
+            <div>
+              <h3><a href="https://apt.icecubelabs.xyz/">ICLX apt repository</a></h3>
+              <p>Signed Debian packages for amd64, arm64 and riscv64. Add it once and <code>apt</code> keeps CableBox up to date on Debian 13 and Raspberry Pi OS.</p>
+            </div>
+            <span class="meta">Debian · <a href="https://github.com/ice1man/iclx-apt">source</a></span>
+          </li>
+          <li>
+            <span class="ch">CH 5</span>
+            <div>
+              <h3><a href="http://clubsite.icecubelabs.xyz/">Club-Site</a></h3>
+              <p>A simple website builder that lets student clubs run their own site with git: pages, a calendar, resources and member info.</p>
+            </div>
+            <span class="meta">JavaScript · <a href="https://github.com/ice1man/Club-Site">source</a></span>
+          </li>
+          <li>
+            <span class="ch">CH 6</span>
+            <div>
+              <h3><a href="https://wokwi.com/projects/413094590127845377">Brick-boy</a></h3>
+              <p>A tiny handheld game console built on a Raspberry Pi Pico, with a 16×2 LCD and four buttons. Play brick breaker or rock-paper-scissors in the browser simulator.</p>
+            </div>
+            <span class="meta">MicroPython · <a href="https://github.com/ice1man/Brick-boy">source</a></span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="networking" class="net" aria-labelledby="net-title">
+      <h2 id="net-title">Networking for Mooresville homes and businesses</h2>
+      <p class="lede">The same care we put into our software goes into your network. We plan it, install it and make sure it keeps working.</p>
+      <div class="net-cols">
+        <div>
+          <h3>Business networks</h3>
+          <p>Wired and wireless setups sized for your office, with separate guest Wi-Fi and room to grow.</p>
+        </div>
+        <div>
+          <h3>Home networks</h3>
+          <p>Whole-home Wi-Fi that reaches every room, plus help with smart TVs, streaming boxes and cameras.</p>
+        </div>
+      </div>
+      <ul class="benefits">
+        <li><strong>Faster and steadier.</strong> Fewer dead spots and dropped calls, less waiting.</li>
+        <li><strong>Locked down.</strong> Strong passwords, updated firmware and isolated guest access.</li>
+        <li><strong>Ready to grow.</strong> Add people, devices or rooms without starting over.</li>
       </ul>
     </section>
 
-    <section id="benefits">
-      <h2>Why Choose Professional Network Installation?</h2>
-      <ul>
-        <li><strong>Enhanced Performance:</strong> Optimal speed and reliability, reducing downtime and improving productivity.</li>
-        <li><strong>Robust Security:</strong> Advanced measures to protect your data from cyber threats.</li>
-        <li><strong>Scalability:</strong> Easily adapt to growing needs and integrate new technologies.</li>
-      </ul>
-    </section>
-
-    <section id="contact">
-      <h2>Contact Us</h2>
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">Get in touch</h2>
+        <p>Ask about a network install, a project, or anything else. You can also email <a href="mailto:info@icecubelabs.xyz">info@icecubelabs.xyz</a> directly.</p>
+      </div>
       <form action="mailto:info@icecubelabs.xyz?subject=ICLX%20question" method="post" enctype="text/plain">
-        <label for="name">Name:</label><br>
-        <input type="text" id="name" name="name" required><br>
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" autocomplete="name" required>
 
-        <label for="email">Email:</label><br>
-        <input type="email" id="email" name="email" required><br>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
 
-        <label for="message">Message:</label><br>
-        <textarea id="message" name="message" rows="5" required></textarea><br>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
 
-        <input type="submit" value="Send">
+        <button class="btn btn-solid" type="submit">Send message</button>
       </form>
     </section>
   </main>
 
   <footer>
-    <p>&copy; 2025 Ice Cube Labs. All rights reserved.</p>
+    <p>&copy; 2026 Ice Cube Labs, Mooresville, NC</p>
+    <p><a href="https://github.com/ice1man">GitHub</a> <a href="https://apt.icecubelabs.xyz/">apt repo</a></p>
   </footer>
 </body>
 </html>
