@@ -37,7 +37,7 @@
           <a class="btn btn-line" href="#contact">Get a network quote</a>
         </div>
       </div>
-      <img class="hero-cube" src="cube.png" alt="Hand-drawn stack of ice cubes, the Ice Cube Labs logo" width="480" height="460">
+      <img class="hero-cube" src="logo-inverted.svg" alt="Stack of ice cubes, the Ice Cube Labs logo" width="480" height="481">
     </section>
 
     <section id="projects" class="guide-wrap" aria-labelledby="projects-title">
@@ -144,5 +144,21 @@
     <p>&copy; 2026 Ice Cube Labs, Mooresville, NC</p>
     <p><a href="https://github.com/ice1man">GitHub</a> <a href="https://apt.icecubelabs.xyz/">apt repo</a></p>
   </footer>
+  <script>
+    // Always open at the top: don't restore the old scroll spot or jump to a #section on reload,
+    // and keep in-page links from adding #section to the address.
+    history.scrollRestoration = 'manual';
+    if (location.hash) { history.replaceState(null, '', location.pathname + location.search); scrollTo(0, 0); }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var id = a.getAttribute('href').slice(1);
+      var el = id ? document.getElementById(id) : document.body;
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      if (id) { el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); }
+    });
+  </script>
 </body>
 </html>
